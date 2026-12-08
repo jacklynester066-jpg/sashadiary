@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sasha's Little World</title>
+<link rel="icon" type="image/png" href="cherry.png">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Caveat:wght@600&display=swap');
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: #fcf7f4;
+    color: #5c3a21;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* --- NAVIGATION BAR (FULL WIDTH) --- */
+  .navbar {
+    background-color: #f4e2d3;
+    border-bottom: 1px solid #e6cbb8;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .nav-brand {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #4a2e1b;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #b07450;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: #4a2e1b;
+  }
+
+  .page-wrap {
+    max-width: 980px;
+    margin: auto;
+    padding: 40px 15px;
+  }
+
+  .hero-section {
+    border-bottom: 1px solid #dcc4aa;
+    padding-bottom: 40px;
+  }
+
+  .explore-btn {
+    background-color: #b57c5e;
+    color: #fffdf9 !important;
+    font-weight: bold;
+    border-radius: 25px;
+    padding: 12px 30px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s;
+  }
+
+  .explore-btn:hover {
+    background-color: #966145 !important;
+  }
+
+  /* Polaroid Slideshow */
+  .photo-frame {
+    background-color: #f6e7dc;
+    border: 1px solid #e6cbb8;
+    border-radius: 22px;
+    display: inline-block;
+    padding: 18px;
+  }
+
+  .polaroid {
+    box-sizing: border-box;
+    background-color: #fffdf9;
+    padding: 11px 11px 25px 11px;
+    box-shadow: 0 4px 12px rgba(75, 49, 32, 0.15);
+    width: 195px;
+    margin: 0 auto 14px auto;
+    border-radius: 4px;
+  }
+
+  .slide-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: none;
+  }
+
+  .slide-img.active {
+    display: block;
+  }
+
+  .slide-btn {
+    background-color: #b57c5e;
+    color: #fffdf9;
+    border: none;
+    width: 30px;
+    height: 30px;
+    font-size: 17px;
+    cursor: pointer;
+  }
+
+  .slide-btn:hover {
+    background-color: #966145;
+  }
+
+  /* Music Section */
+  .music-section {
+    border-bottom: 1px solid #dcc4aa;
+    padding: 30px 0;
+  }
+
+  .music-cover {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  /* Video Corner Card */
+  .corner-card {
+    background-color: #f6e7dc;
+    border: 1px solid #e6cbb8;
+    border-radius: 25px;
+    padding: 30px;
+    margin-top: 30px;
+  }
+
+  .video-stage {
+    width: 100%;
+    height: 360px;
+    background-color: #2b1d12;
+    overflow: hidden;
+    border-radius: 15px;
+  }
+
+  .corner-video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background-color: #2b1d12;
+  }
+
+  /* Butang Back & Next Bawah */
+  .page-nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 40px 0 20px 0;
+  }
+
+  .btn-nav {
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.2s, opacity 0.2s;
+    display: inline-block;
+  }
+
+  .btn-nav:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+
+  .btn-back {
+    background-color: #e6cbb8;
+    color: #5c3a21;
+  }
+
+  .btn-next {
+    background-color: #b57c5e;
+    color: #ffffff;
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar">
+    <a href="hiSasha.html" class="nav-brand">MY LITTLE WORLD ♡</a>
+    <ul class="nav-links">
+      <li><a href="hiSasha.html" class="active">HOME</a></li>
+      <li><a href="profile.html">PROFILE</a></li>
+      <li><a href="education.html">EDUCATION</a></li>
+      <li><a href="gallery.html">GALLERY</a></li>
+      <li><a href="contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <div class="page-wrap">
+
+    <!-- HERO SECTION + POLAROID SLIDESHOW -->
+    <div class="w3-row hero-section">
+      <div class="w3-col l7 m7 s12 w3-padding-right">
+        <p class="w3-small" style="color: #9e7356; letter-spacing: 1.2px; font-weight: 700; margin-bottom: 8px;">
+          A LITTLE INTRODUCTION
+        </p>
+        <h1 class="w3-xxlarge" style="color: #4a2e1b; font-weight: 700; margin-top: 0;">
+         ꕤ The Girl Behind the Name: Sasha Sanda Anna ꕤ
+        </h1>
+        <p class="w3-large" style="color: #855b39; font-weight: 700;">
+          A little story about who she is ♡
+        </p>
+        <p style="font-size: 15px; line-height: 1.65; color: #63442e;">
+          Every person has a story, and this is hers. Meet Sasha a 20 year old girl with her own memories,
+          experiences, dreams, and little things that make her who she is today.
+          This page is a small collection of Sasha's personality, interests, favourite things, hobbies, and 
+          life journey. From the things she enjoys to the dreams she hopes to achieve, every detail represents
+          a little piece of her world.
+          Take a moment to explore and get to know Sasha better!
+        </p>
+        <a href="profile.html" class="explore-btn w3-margin-top">
+          ❤ Explore My World &rarr;
+        </a>
+      </div>
+
+      <div class="w3-col l5 m5 s12 w3-center w3-margin-top">
+        <div class="photo-frame">
+          <div class="polaroid">
+            <img src="girl 1.jpeg" alt="Sasha 1" class="slide-img active">
+            <img src="girl.jpeg" alt="Sasha 2" class="slide-img">
+            <img src="sasha5.jpeg" alt="Sasha 3" class="slide-img">
+          </div>
+          <div class="w3-center">
+            <button type="button" class="w3-circle slide-btn" onclick="changeSlide(-1)">&#8249;</button>
+            <span id="slideCounter" class="w3-small w3-bold w3-margin-left w3-margin-right" style="color: #5c3a21;">1 / 3</span>
+            <button type="button" class="w3-circle slide-btn" onclick="changeSlide(1)">&#8250;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAVOURITE SONG -->
+    <div class="w3-row music-section">
+      <h3 class="w3-xlarge" style="color: #4a2e1b; font-weight: 700; margin-top: 0;">My favourite song here</h3>
+      <div class="w3-left w3-margin-right">
+        <img src="sev17.jpg" alt="Cover" class="music-cover">
+      </div>
+      <div class="w3-left">
+        <p class="w3-small" style="margin: 0 0 4px 0; color: #63442e; font-weight: 700;">SEVENTEEN</p>
+        <p class="w3-small" style="margin: 0 0 8px 0; color: #63442e; font-weight: 600;">Song: Campfire</p>
+        <audio controls>
+          <source src="campfire.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+    </div>
+
+    <!-- MY LITTLE CORNER -->
+    <div class="corner-card">
+      <div class="w3-row">
+        <div class="w3-col s10">
+          <h3 class="w3-xlarge" style="margin: 0; color: #4a2e1b; font-weight: 700;">My Little Corner ♡</h3>
+          <p class="w3-small" style="margin: 4px 0 0 0; color: #7d614b;">A little video collection</p>
+        </div>
+        <div class="w3-col s2 w3-right-align w3-xlarge" style="color: #7d614b;">
+          <i class="fa fa-video-camera"></i>
+        </div>
+      </div>
+
+      <div class="w3-margin-top video-stage">
+        <video id="cornerVideo" class="corner-video" controls>
+          <source src="snow.mp4" type="video/mp4">
+          Browser anda tidak menyokong tag video HTML5.
+        </video>
+      </div>
+    </div>
+
+    <!-- BUTANG BACK & NEXT -->
+    <div class="page-nav-buttons">
+      <a href="gallery.html" class="btn-nav btn-back">&larr; Back</a>
+      <a href="profile.html" class="btn-nav btn-next">Next &rarr;</a>
+    </div>
+
+  </div>
+
+  <!-- LIVE DATE & TIME -->
+  <div style="text-align: center; margin: 30px 0 40px 0;">
+    <span id="live-clock" style="color: #5c3a21; font-family: 'Quicksand', sans-serif; font-size: 15px; font-weight: 700;"></span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="background-color: #f4e2d3; border-top: 1px solid #e6cbb8; padding: 15px; text-align: center;">
+    <p class="w3-small" style="margin: 0; color: #5c3a21; font-weight: 600;">&copy; 2026 Sasha's Personal Website. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    let currentIndex = 0;
+    const slides = document.querySelectorAll('.slide-img');
+    const counter = document.getElementById('slideCounter');
+
+    function changeSlide(direction) {
+      if (slides.length === 0) return;
+      slides[currentIndex].classList.remove('active');
+      currentIndex = (currentIndex + direction + slides.length) % slides.length;
+      slides[currentIndex].classList.add('active');
+      counter.textContent = (currentIndex + 1) + ' / ' + slides.length;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      
+      const dayName = days[now.getDay()];
+      const monthName = months[now.getMonth()];
+      const date = String(now.getDate()).padStart(2, '0');
+      const year = now.getFullYear();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      
+      document.getElementById('live-clock').textContent = `${dayName} ${monthName} ${date} ${year} ${hours}:${minutes}:${seconds}`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+
+</body>
+</html>

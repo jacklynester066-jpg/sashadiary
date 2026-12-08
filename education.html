@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic & Leadership Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Caveat:wght@600&display=swap');
+
+  body {
+    background-color: #fcf7f4;
+    font-family: 'Quicksand', sans-serif;
+    color: #5c3a21;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* --- NAVIGATION BAR --- */
+  .navbar {
+    background-color: #f4e2d3;
+    border-bottom: 1px solid #e6cbb8;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .nav-brand {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #4a2e1b;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #b07450;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: #4a2e1b;
+  }
+
+  .main-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 15px 50px 15px;
+  }
+
+  .story-section {
+    margin-bottom: 40px;
+  }
+
+  .sub-header {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #9e7356;
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+
+  .main-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 25px 0;
+    color: #4a2e1b;
+  }
+
+  .timeline-card {
+    background-color: #f6e7dc;
+    border: 1px solid #e6cbb8;
+    border-radius: 15px;
+    padding: 20px 25px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(92, 58, 33, 0.04);
+  }
+
+  .timeline-info .number {
+    font-size: 26px;
+    font-weight: 700;
+    color: #a66e4e;
+    margin-bottom: 8px;
+  }
+
+  .timeline-info .level {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .timeline-info .school {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6e4a32;
+  }
+
+  .timeline-info .detail {
+    font-size: 12px;
+    color: #8c664d;
+    margin-top: 2px;
+  }
+
+  .timeline-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .year-badge {
+    background-color: #e6cbb8;
+    color: #5c3a21;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+
+  .school-img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #fff;
+    background-color: #fff;
+  }
+
+  /* --- BOTTOM TWO-COLUMN CONTAINER --- */
+  .bottom-container {
+    background-color: #fdf6f2;
+    border: 1px solid #ebd5c8;
+    border-radius: 25px;
+    padding: 40px 25px 30px 25px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .box-column {
+    flex: 1;
+    min-width: 280px;
+    border: 1px solid #c99e84;
+    border-radius: 20px;
+    padding: 35px 20px 20px 20px;
+    position: relative;
+    background-color: #fffaf7;
+  }
+
+  .box-header-pill {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #b57c5e;
+    color: #fff;
+    padding: 7px 22px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  /* Kolum Kiri: Senarai Aktiviti */
+  .list-item {
+    background-color: #f7e3da;
+    border-radius: 25px;
+    padding: 8px 15px 8px 10px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a2e1b;
+  }
+
+  .list-num {
+    background-color: #b57c5e;
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Kolum Kanan: Akademik */
+  .achievement-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .trophy-icon {
+    font-size: 38px;
+    margin-bottom: 10px;
+  }
+
+  .completed-text {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #4a2e1b;
+  }
+
+  .stpm-badge {
+    background-color: #f7e3da;
+    border: 1px solid #e6cbb8;
+    color: #4a2e1b;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 10px 30px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+  }
+
+  .milestone-text {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: #6e4a32;
+  }
+
+  /* --- NAVIGATION BUTTONS --- */
+  .page-nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 40px 0 20px 0;
+  }
+
+  .btn-nav {
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.2s, opacity 0.2s;
+    display: inline-block;
+  }
+
+  .btn-nav:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+
+  .btn-back {
+    background-color: #e6cbb8;
+    color: #5c3a21;
+  }
+
+  .btn-next {
+    background-color: #b57c5e;
+    color: #ffffff;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar">
+  <a href="hiSasha.html" class="nav-brand">MY LITTLE WORLD ♡</a>
+  <ul class="nav-links">
+    <li><a href="hiSasha.html">HOME</a></li>
+    <li><a href="profile.html">PROFILE</a></li>
+    <li><a href="education.html" class="active">EDUCATION</a></li>
+    <li><a href="gallery.html">GALLERY</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<div class="main-wrapper">
+  <div class="story-section">
+    <div class="sub-header">Academic Background</div>
+    <h1 class="main-title">Where My Story Began</h1>
+
+    <div class="timeline-card">
+      <div class="timeline-info">
+        <div class="number">01</div>
+        <div class="level">Primary School</div>
+        <div class="school">SK Cardinal Vaughan Song</div>
+      </div>
+      <div class="timeline-right">
+        <span class="year-badge">2013 - 2017</span>
+        <img src="skcvs.png" alt="SK Cardinal Vaughan" class="school-img">
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-info">
+        <div class="number">02</div>
+        <div class="level">Secondary School</div>
+        <div class="school">SMK Song No. 2</div>
+      </div>
+      <div class="timeline-right">
+        <span class="year-badge">2018 - 2023</span>
+        <img src="7302.jpg" alt="SMK Song No. 2" class="school-img">
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-info">
+        <div class="number">03</div>
+        <div class="level">Pre-University</div>
+        <div class="school">SMK Song (STPM)</div>
+      </div>
+      <div class="timeline-right">
+        <span class="year-badge">2023 - 2026</span>
+        <img src="smks.jpg" alt="SMK Song STPM" class="school-img">
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-info">
+        <div class="number">04</div>
+        <div class="level">University</div>
+        <div class="school">i-CATS University College</div>
+        <div class="detail">Kuching, Sarawak</div>
+        <div class="detail">Bachelor of Science (Honours) in Agrotechnology</div>
+      </div>
+      <div class="timeline-right">
+        <span class="year-badge">2024 - Present</span>
+        <img src="icats.jpg" alt="i-CATS University" class="school-img">
+      </div>
+   </div>
+  </div>
+           
+  <!-- BOTTOM TWO-COLUMN SECTION (Leadership & Academic Achievements) -->
+  <div class="bottom-container">
+      
+      <!-- KOTAK KIRI: Leadership & Involvement -->
+      <div class="box-column">
+          <div class="box-header-pill">Leadership & Involvement</div>
+          <div class="list-item">
+              <div class="list-num">01</div>
+              <div> Marching Competition</div>
+          </div>
+          <div class="list-item">
+              <div class="list-num">02</div>
+              <div>Textbook Loan Scheme (SPBT) Prefect</div>
+          </div>
+          <div class="list-item">
+              <div class="list-num">03</div>
+              <div>School Netball Team Representative</div>
+          </div>
+          <div class="list-item">
+              <div class="list-num">04</div>
+              <div>School Volleyball Team Representative</div>
+          </div>
+          <div class="list-item">
+              <div class="list-num">05</div>
+              <div>School Athletics Representative (MSSB)</div>
+          </div>
+      </div>
+
+      <!-- KOTAK KANAN: Academic Achievements -->
+      <div class="box-column">
+          <div class="box-header-pill">Academic Achievements</div>
+          
+          <div class="achievement-content">
+              <div class="trophy-icon">🏆</div>
+              <div class="completed-text">Successfully Completed</div>
+              <div class="stpm-badge">STPM</div>
+              <div class="milestone-text">
+                  ✦ A milestone in my education journey ♡
+              </div>
+          </div>
+      </div>
+
+  </div>
+
+  <!-- BUTANG NAVIGATION HALAMAN -->
+  <div class="page-nav-buttons">
+    <a href="profile.html" class="btn-nav btn-back">&larr; Back</a>
+    <a href="gallery.html" class="btn-nav btn-next">Next &rarr;</a>
+  </div>
+</div>
+
+<div style="text-align: center; margin: 30px 0 20px 0;">
+  <span id="live-clock" style="color: #5c3a21; font-family: 'Quicksand', sans-serif; font-size: 15px; font-weight: 700;"></span>
+</div>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    
+    const dayName = days[now.getDay()];
+    const monthName = months[now.getMonth()];
+    const date = String(now.getDate()).padStart(2, '0');
+    const year = now.getFullYear();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    
+    document.getElementById('live-clock').textContent = `${dayName} ${monthName} ${date} ${year} ${hours}:${minutes}:${seconds}`;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery - My Little World</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Caveat:wght@600&display=swap');
+
+  body {
+    background-color: #fcf7f4;
+    font-family: 'Quicksand', sans-serif;
+    color: #5c3a21;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* --- NAVIGATION BAR --- */
+  .navbar {
+    background-color: #f4e2d3;
+    border-bottom: 1px solid #e6cbb8;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .nav-brand {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #4a2e1b;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #b07450;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: #4a2e1b;
+  }
+
+  .main-wrapper {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 15px;
+  }
+
+  .gallery-container {
+    background-color: #fdf6f2;
+    border: 1px solid #ebd5c8;
+    border-radius: 25px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(92, 58, 33, 0.03);
+  }
+
+  .gallery-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #4a2e1b;
+    margin: 0 0 5px 0;
+  }
+
+  .gallery-subtitle {
+    font-size: 14px;
+    color: #9e7356;
+    margin-bottom: 30px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  .photo-card {
+    background-color: #f6e7dc;
+    border: 1px solid #e6cbb8;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 4px 10px rgba(92, 58, 33, 0.04);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .photo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(92, 58, 33, 0.12);
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+
+  .lightbox {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(45, 28, 16, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .lightbox-img {
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 18px;
+    border: 4px solid #fffaf7;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    color: #fffaf7;
+    font-size: 40px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .close-btn:hover {
+    color: #e6cbb8;
+  }
+
+  .page-nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 40px 0 20px 0;
+  }
+
+  .btn-nav {
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.2s, opacity 0.2s;
+    display: inline-block;
+  }
+
+  .btn-nav:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+
+  .btn-back {
+    background-color: #e6cbb8;
+    color: #5c3a21;
+  }
+
+  .btn-next {
+    background-color: #b57c5e;
+    color: #ffffff;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar">
+  <a href="hiSasha.html" class="nav-brand">MY LITTLE WORLD ♡</a>
+  <ul class="nav-links">
+    <li><a href="hiSasha.html">HOME</a></li>
+    <li><a href="profile.html">PROFILE</a></li>
+    <li><a href="education.html">EDUCATION</a></li>
+    <li><a href="gallery.html" class="active">GALLERY</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<div class="main-wrapper">
+  <div class="gallery-container">
+    <h1 class="gallery-title">Camera Roll Diaries ♡</h1>
+    <p class="gallery-subtitle">A collection of my favourite moments</p>
+
+    <div class="gallery-grid">
+      <div class="photo-card"><img src="sasha00.jpeg" alt="Memory 1" onclick="openLightbox(this.src)"></div>
+      <div class="photo-card"><img src="sasha01.jpeg" alt="Memory 2" onclick="openLightbox(this.src)"></div>
+      <div class="photo-card"><img src="sasha1.jpeg" alt="Memory 3" onclick="openLightbox(this.src)"></div>
+      <div class="photo-card"><img src="sasha2.jpeg" alt="Memory 4" onclick="openLightbox(this.src)"></div>
+      <div class="photo-card"><img src="sasha3.jpeg" alt="Memory 5" onclick="openLightbox(this.src)"></div>
+      <div class="photo-card"><img src="sasha4.jpeg" alt="Memory 6" onclick="openLightbox(this.src)"></div>
+      <div class="photo-card"><img src="sasha5.jpeg" alt="Memory 7" onclick="openLightbox(this.src)"></div>
+      <div class="photo-card"><img src="sasha6.jpeg" alt="Memory 8" onclick="openLightbox(this.src)"></div>
+      <div class="photo-card"><img src="sasha7.jpeg" alt="Memory 9" onclick="openLightbox(this.src)"></div>
+      <div class="photo-card"><img src="sasha8.jpeg" alt="Memory 10" onclick="openLightbox(this.src)"></div>
+      <div class="photo-card"><img src="sasha9.jpeg" alt="Memory 11" onclick="openLightbox(this.src)"></div>
+      <div class="photo-card"><img src="sasha10.jpeg" alt="Memory 12" onclick="openLightbox(this.src)"></div>
+    </div>
+  </div>
+
+  <!-- BUTANG GALLERY: BACK KE EDUCATION, NEXT KE CONTACT -->
+  <div class="page-nav-buttons">
+    <a href="education.html" class="btn-nav btn-back">&larr; Back</a>
+    <a href="contact.html" class="btn-nav btn-next">Next &rarr;</a>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <span class="close-btn">&times;</span>
+  <img id="lightbox-img" class="lightbox-img" src="">
+</div>
+
+<div style="text-align: center; margin: 30px 0 20px 0;">
+  <span id="live-clock" style="color: #5c3a21; font-family: 'Quicksand', sans-serif; font-size: 15px; font-weight: 700;"></span>
+</div>
+
+<script>
+  function openLightbox(imageSrc) {
+    document.getElementById('lightbox-img').src = imageSrc;
+    document.getElementById('lightbox').style.display = 'flex';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').style.display = 'none';
+  }
+
+  function updateClock() {
+    const now = new Date();
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    
+    const dayName = days[now.getDay()];
+    const monthName = months[now.getMonth()];
+    const date = String(now.getDate()).padStart(2, '0');
+    const year = now.getFullYear();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    
+    document.getElementById('live-clock').textContent = `${dayName} ${monthName} ${date} ${year} ${hours}:${minutes}:${seconds}`;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+</body>
+</html>

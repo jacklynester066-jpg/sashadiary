@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little More About Me — Sasha's World</title>
+  <!-- W3Schools W3.CSS & Font Awesome -->
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Caveat:wght@600&display=swap');
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 18px;
+    }
+
+    /* --- NAVIGATION BAR (FULL WIDTH) --- */
+    .navbar {
+      background-color: #f4e2d3;
+      border-bottom: 1px solid #e6cbb8;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #4a2e1b;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #b07450;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #4a2e1b;
+    }
+
+    /* Tema Warna Latte Brown untuk W3.CSS */
+    .w3-latte-bg { background-color: #fcf7f4 !important; color: #5c3a21 !important; margin: 0; }
+    .w3-latte-cream { background-color: #f6e7dc !important; color: #5c3a21 !important; border: 1px solid #e6cbb8; }
+    .w3-latte-tan { background-color: #fdf6f2 !important; color: #5c3a21 !important; border: 1px solid #ebd5c8; }
+    .w3-latte-mocha { background-color: #f6e7dc !important; color: #4a2e1b !important; border: 1px solid #e6cbb8; }
+    .w3-latte-pill { background-color: #b57c5e !important; color: #ffffff !important; }
+
+    /* Bingkai Polaroid Tegak & Besar */
+    .polaroid-box {
+      width: 200px;
+      display: inline-block;
+      padding: 10px 10px 24px 10px;
+      background-color: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .polaroid-box img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    /* Butang Back & Next Bawah */
+    .page-nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 40px 0 20px 0;
+    }
+
+    .btn-nav {
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 700;
+      transition: transform 0.2s, opacity 0.2s;
+      display: inline-block;
+    }
+
+    .btn-nav:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .btn-back {
+      background-color: #e6cbb8;
+      color: #5c3a21;
+    }
+
+    .btn-next {
+      background-color: #b57c5e;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="w3-latte-bg">
+
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar">
+    <a href="hiSasha.html" class="nav-brand">MY LITTLE WORLD</a>
+    <ul class="nav-links">
+      <li><a href="hiSasha.html">HOME</a></li>
+      <li><a href="Profile.html" class="active">PROFILE</a></li>
+      <li><a href="education.html">EDUCATION</a></li>
+      <li><a href="gallery.html">GALLERY</a></li>
+      <li><a href="contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+
+  <div class="w3-content w3-padding-32" style="max-width: 950px;">
+
+    <!-- BAHAGIAN ATAS: TAJUK + GAMBAR POLAROID TUNGGAL -->
+    <div class="w3-row w3-margin-bottom" style="display: flex; align-items: center; flex-wrap: wrap;">
+      <div class="w3-col m7 s12 w3-padding-small">
+        <p class="w3-small w3-wide" style="font-weight: bold; color: #9e7356;">EXPLORE MY WORLD</p>
+        <h1 class="w3-xxlarge" style="font-weight: bold; margin-top: 0; color: #4a2e1b; font-size: 38px;">A Little More About Me</h1>
+        <p class="w3-medium" style="color: #63442e; font-size: 18px;">
+          A little glimpse into my life, the things I love, the dreams I chase, and the person I am becoming.
+        </p>
+        <span class="w3-tag w3-round-xxlarge w3-latte-pill w3-medium w3-padding-small"><b>SASHA'S WORLD</b></span>
+      </div>
+
+      <div class="w3-col m5 s12 w3-center w3-padding-small">
+        <div class="polaroid-box">
+          <img src="sha.jpeg" alt="sha!" class="w3-image" />
+          <div class="w3-center w3-medium w3-margin-top" style="color: #5c3a21;"><b>Yey!</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KANDUNGAN UTAMA (2 LAJUR W3.CSS) -->
+    <div class="w3-row-padding" style="margin: 0 -8px;">
+
+      <!-- LAJUR KIRI -->
+      <div class="w3-half">
+
+        <!-- 01. Personal Information -->
+        <div class="w3-panel w3-latte-cream w3-round-xlarge w3-padding-16 w3-card" style="font-size: 17px;">
+          <i class="fa fa-user-o w3-large" style="color: #a66e4e;"></i>
+          <h3 style="font-weight: bold; color: #4a2e1b; font-size: 22px;">01. Personal Information</h3>
+          <p style="color: #63442e;">
+            <b>Full Name:</b> Sasha Sanda Anak Anna<br />
+            <b>Date of Birth:</b> 5 June 2006<br />
+            <b>Age:</b> 20 Years Old<br />
+            <b>Place of Origin:</b> Song, Sarawak<br />
+            <b>Current Status:</b> University Student
+          </p>
+        </div>
+
+        <!-- 03. My Hobbies -->
+        <div class="w3-panel w3-latte-cream w3-round-xlarge w3-padding-16 w3-card" style="font-size: 17px;">
+          <i class="fa fa-book w3-large" style="color: #a66e4e;"></i>
+          <h3 style="font-weight: bold; color: #4a2e1b; font-size: 22px;">03. My Hobbies</h3>
+          <p style="color: #63442e;">• Writing Short Stories</p>
+        </div>
+
+        <!-- 05. Fun Facts -->
+        <div class="w3-panel w3-latte-cream w3-round-xlarge w3-padding-16 w3-card" style="font-size: 17px;">
+          <i class="fa fa-smile-o w3-large" style="color: #a66e4e;"></i>
+          <h3 style="font-weight: bold; color: #4a2e1b; font-size: 22px;">05. Fun Facts</h3>
+          <p style="color: #63442e;">
+- I can change my personality depending on the situation.<br />
+- I can be quiet at first but talkative when I feel comfortable.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- LAJUR KANAN -->
+      <div class="w3-half">
+
+        <!-- 02. My Personality -->
+        <div class="w3-panel w3-latte-tan w3-round-xlarge w3-padding-16 w3-card" style="font-size: 17px;">
+          <i class="fa fa-heart-o w3-large" style="color: #a66e4e;"></i>
+          <h3 style="font-weight: bold; color: #4a2e1b; font-size: 22px;">02. My Personality</h3>
+          <p style="color: #63442e;">Introverted · Supportive · Cheerful</p>
+        </div>
+
+        <!-- 04. My Interests -->
+        <div class="w3-panel w3-latte-tan w3-round-xlarge w3-padding-16 w3-card" style="font-size: 17px;">
+          <i class="fa fa-star-o w3-large" style="color: #a66e4e;"></i>
+          <div class="w3-row">
+            <div class="w3-half">
+              <h3 style="font-weight: bold; color: #4a2e1b; font-size: 22px;">04. My Interests</h3>
+              <p style="color: #63442e;">
+                <b>Likes:</b><br />
+- Enjoying K-pop<br />
+- Watching K-dramas<br />
+- Exploring Art<br />
+- Cooking
+              </p>
+            </div>
+            <div class="w3-half">
+              <h3 style="font-weight: bold; color: #4a2e1b; font-size: 22px;">Dislikes</h3>
+              <p style="color: #63442e;">
+- Paying a high price for food that doesn't taste good.<br />
+- People who hate my favourite K-pop artists.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 06. Dreams & Goals -->
+        <div class="w3-panel w3-latte-tan w3-round-xlarge w3-padding-16 w3-card" style="font-size: 17px;">
+          <i class="fa fa-star-o w3-large" style="color: #a66e4e;"></i>
+          <h3 style="font-weight: bold; color: #4a2e1b; font-size: 22px;">06. Dreams &amp; Goals</h3>
+          <p style="color: #63442e;">
+            "I want to be successful in life while keeping my passion, happiness and spark alive. I hope to achieve my dreams without losing the little things that make me who I am."
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- BAHAGIAN BAWAH: 07. My Life Motto -->
+    <div class="w3-panel w3-latte-mocha w3-round-xlarge w3-padding-16 w3-card" style="font-size: 17px;">
+      <h3 style="font-weight: bold; color: #4a2e1b; font-size: 22px;">
+        <i class="fa fa-quote-left w3-margin-right" style="color: #a66e4e;"></i>07. My Life Motto
+      </h3>
+      <p style="font-style: italic; color: #63442e; font-size: 18px;">
+        "Tomorrow will not erase yesterday's memories, but today, I can choose what to do and how to move forward."
+      </p>
+    </div>
+
+    <!-- BUTANG BACK & NEXT -->
+    <div class="page-nav-buttons">
+      <a href="hiSasha.html" class="btn-nav btn-back">&larr; Back</a>
+      <a href="education.html" class="btn-nav btn-next">Next &rarr;</a>
+    </div>
+
+  </div>
+
+  <!-- LIVE DATE & TIME -->
+  <div style="text-align: center; margin: 30px 0 15px 0;">
+    <span id="live-clock" style="color: #5c3a21; font-family: 'Quicksand', sans-serif; font-size: 17px; font-weight: 700;"></span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="background-color: #f4e2d3; border-top: 1px solid #e6cbb8; padding: 20px; text-align: center;">
+    <p style="margin: 0; color: #5c3a21; font-weight: 600; font-size: 16px;">&copy; 2026 Sasha's Personal Website. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      
+      const dayName = days[now.getDay()];
+      const monthName = months[now.getMonth()];
+      const date = String(now.getDate()).padStart(2, '0');
+      const year = now.getFullYear();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      
+      document.getElementById('live-clock').textContent = `${dayName} ${monthName} ${date} ${year} ${hours}:${minutes}:${seconds}`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+
+</body>
+</html>
